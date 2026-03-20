@@ -1,0 +1,48 @@
+{% extends 'job_board/base.html' %} 
+
+{% load humanize %} 
+
+{% block title %} Job Listings {% endblock %} 
+
+{% block content %}
+
+<h1 class="text-center mb-4">Welcome to Smart Job Dashboard</h1>
+
+<div class="row">
+  {% for posting in job_postings %}
+  <div class="col-md-6 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ posting.title|title }}</h5>
+
+        <p class="card-text">{{ posting.description }}</p>
+
+        <p><strong>Company:</strong> {{ posting.company }}</p>
+
+        <p><strong>Salary:</strong> {{ posting.salary|intcomma }}</p>
+
+        <p>
+          <strong>Status:</strong>
+
+          {% if posting.is_active %}
+          <span class="badge bg-success">Active</span>
+          {% else %}
+          <span class="badge bg-secondary">Closed</span>
+          {% endif %}
+        </p>
+      </div>
+      <a class="navbar-brand" href="{% url 'job_detail posting.pk'}">Job Detail</a>
+    </div>
+  </div>
+  {% empty %}
+
+  <div class="col-12">
+    <div class="alert alert-warning text-center">
+      No job postings available.
+    </div>
+  </div>
+
+  {% endfor %}
+</div>
+
+{% endblock %}

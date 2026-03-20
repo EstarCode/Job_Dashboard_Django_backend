@@ -1,0 +1,42 @@
+{% extends 'job_board/base.html' %}
+
+{% load humanize %} 
+
+{% block title %} Job Details {% endblock %} 
+
+{% block content %}
+<a class="navbar-brand" href="{% url 'home'}">Job Details</a>
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">{{ posting.title|title }}</h4>
+      </div>
+
+      <div class="card-body">
+        <p>
+          <strong>Description:</strong><br />
+          {{ posting.description }}
+        </p>
+
+        <p><strong>Company:</strong> {{ posting.company }}</p>
+
+        <p><strong>Salary:</strong> {{ posting.salary|intcomma }}</p>
+
+        <p>
+          <strong>Status:</strong>
+
+          {% if posting.is_active %}
+          <span class="badge bg-success">Active</span>
+          {% else %}
+          <span class="badge bg-secondary">Closed</span>
+          {% endif %}
+        </p>
+
+        <a href="/" class="btn btn-secondary mt-3"> Back to Jobs </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
